@@ -1,6 +1,10 @@
 package dev.cluvex.zedsecure.ui.troy
 
 import androidx.compose.animation.*
+import androidx.compose.foundation.Image
+import org.jetbrains.compose.resources.painterResource
+import dev.cluvex.zedsecure.shared.resources.Res
+import dev.cluvex.zedsecure.shared.resources.troy_logo
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -151,7 +155,11 @@ private fun HomePage(repository: ConfigRepository, onToggle: () -> Unit, onPickS
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Spacer(Modifier.height(8.dp))
-        TText("troyNG", size = 24.sp, weight = FontWeight.Black)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(painterResource(Res.drawable.troy_logo), null, Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)))
+            Spacer(Modifier.width(10.dp))
+            TText("troyNG", size = 24.sp, weight = FontWeight.Black)
+        }
         ConnectEmblem(status.state, onToggle)
         val connected = status.state == ConnectionState.Connected
         TText(
