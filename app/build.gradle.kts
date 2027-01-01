@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.nova.client"
+        applicationId = "ng.troy.client"
         minSdk = 24
         targetSdk = 36
         versionCode = (project.property("zedsecure.versionCode") as String).toInt()

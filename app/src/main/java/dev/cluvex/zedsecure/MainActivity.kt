@@ -345,43 +345,20 @@ class MainActivity : ComponentActivity() {
                     LocalPlatform provides androidPlatform,
                     dev.cluvex.zedsecure.ui.theme.LocalMotionBudget provides rememberMotionBudget(),
                 ) {
-                    val aiBridge = androidx.compose.runtime.remember {
-                        dev.cluvex.zedsecure.ai.AndroidAiBridge.create(
-                            repository = configRepository,
-                            settings = repo,
-                            toggleConnection = ::toggleConnection,
-                            mtuHint = {
-                                val active = configRepository.activeProfile()
-                                val parsed = active?.linkServer
-                                val host = parsed?.address?.takeIf { it.isNotBlank() }
-                                    ?: active?.address.orEmpty()
-                                if (host.isBlank()) {
-                                    null
-                                } else {
-                                    dev.cluvex.zedsecure.data.net.MtuServerHint(
-                                        host = host,
-                                        overhead = parsed
-                                            ?.let { dev.cluvex.zedsecure.data.net.MtuOverheads.ofServer(it) }
-                                            ?: dev.cluvex.zedsecure.data.net.MtuOverheads.worstCase(),
-                                    )
-                                }
-                            },
-                        )
-                    }
-                    MainScaffold(
+                    dev.cluvex.zedsecure.ui.troy.TroyApp(
                         settings = settings,
-                        configRepository = configRepository,
+                        dark = dark,
+                        repository = configRepository,
                         onToggleConnection = ::toggleConnection,
                         onActiveServerChanged = ::switchActiveServer,
-                        onImportZsx = ::importZsx,
                         onUpdateSettings = repo::update,
-                        onLanguage = { lang ->
-                            repo.update { it.copy(language = lang) }
-                            recreate()
-                        },
-                        aiBridge = aiBridge,
-                        appVersion = dev.cluvex.zedsecure.BuildConfig.VERSION_NAME,
                     )
+                    // Status bar icons have to follow the chosen background, not the system one.
+                    androidx.compose.runtime.LaunchedEffect(dark) {
+                        val bars = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+                        bars.isAppearanceLightStatusBars = !dark
+                        bars.isAppearanceLightNavigationBars = !dark
+                    }
 
                     dev.cluvex.zedsecure.ui.OpenConnectAuthDialog()
                     dev.cluvex.zedsecure.ui.OpenConnectCertTrustDialog(
