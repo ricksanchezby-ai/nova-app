@@ -31,6 +31,8 @@ fetch_geo() {
   [ -n "${tag:-}" ] || { echo "geo is not in tools/cores.txt" >&2; exit 1; }
   dir="$CACHE/$repo/$tag"
   base="https://github.com/$repo/releases/download/$tag"
+  # this repo deletes old releases, so a pinned tag eventually returns 404
+  if [ "$tag" = latest ]; then base="https://github.com/$repo/releases/latest/download"; fi
   mkdir -p "$dir"
   [ -s "$dir/$asset.sha256sum" ] || curl -fsSL --retry 3 -o "$dir/$asset.sha256sum" "$base/$asset.sha256sum"
   want=$(awk '{ print $1; exit }' "$dir/$asset.sha256sum")
