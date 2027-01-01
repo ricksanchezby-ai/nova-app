@@ -13,6 +13,10 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v5
       - run: bash ./tools/get-cores.sh android
-      - run: bash ./gradlew :app:assembleDebug
+      - name: Drop Tor and OpenConnect to keep the APK small
+        run: rm -f app/src/main/jniLibs/*/{libtor,libobfs4proxy,libsnowflake,libconjure,libopenconnect}.so
+      - run: bash ./gradlew :app:assembleRelease
       - uses: actions/upload-artifact@v7
-        with: { name: nova-apk, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: nova-arm64, path: app/build/outputs/apk/release/app-arm64-v8a-release.apk }
+      - uses: actions/upload-artifact@v7
+        with: { name: nova-armv7-old-phones, path: app/build/outputs/apk/release/app-armeabi-v7a-release.apk }
